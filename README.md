@@ -1,2 +1,0 @@
-# gym-app
-gym-app
