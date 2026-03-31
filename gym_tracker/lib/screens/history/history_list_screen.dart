@@ -167,7 +167,7 @@ class _HistoryListScreenState extends State<HistoryListScreen> {
       child: ListTile(
         leading: Icon(
           isGym ? Icons.fitness_center : Icons.directions_run,
-          color: isGym ? Colors.deepPurple : Colors.teal,
+          color: isGym ? Theme.of(context).colorScheme.primary : Theme.of(context).colorScheme.tertiary,
         ),
         title: Text(item.label),
         subtitle: Text('${item.date} • ${item.detail}'),
