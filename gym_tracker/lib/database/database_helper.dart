@@ -1,13 +1,19 @@
+import 'package:meta/meta.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
 
 class DatabaseHelper {
   static final DatabaseHelper instance = DatabaseHelper._init();
   static Database? _database;
+  final Database? _testDb;
 
-  DatabaseHelper._init();
+  DatabaseHelper._init() : _testDb = null;
+
+  @visibleForTesting
+  DatabaseHelper.forTest(Database db) : _testDb = db;
 
   Future<Database> get database async {
+    if (_testDb != null) return _testDb!;
     if (_database != null) return _database!;
     _database = await _initDB('gym_tracker.db');
     return _database!;
