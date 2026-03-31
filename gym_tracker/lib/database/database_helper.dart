@@ -1,4 +1,4 @@
-import 'package:meta/meta.dart';
+import 'package:flutter/foundation.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
 
@@ -13,7 +13,7 @@ class DatabaseHelper {
   DatabaseHelper.forTest(Database db) : _testDb = db;
 
   Future<Database> get database async {
-    if (_testDb != null) return _testDb!;
+    if (_testDb case final db?) return db;
     if (_database != null) return _database!;
     _database = await _initDB('gym_tracker.db');
     return _database!;
