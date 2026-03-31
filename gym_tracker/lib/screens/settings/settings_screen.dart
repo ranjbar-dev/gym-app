@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../database/database_helper.dart';
+import '../../utils/csv_exporter.dart';
 import 'program_list_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -28,12 +30,7 @@ class SettingsScreen extends StatelessWidget {
             title: const Text('Export All Data'),
             subtitle: const Text('Export as CSV via share sheet'),
             trailing: const Icon(Icons.chevron_right),
-            onTap: () {
-              // TODO: Wire up CSV export in Phase 11
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Export coming soon')),
-              );
-            },
+            onTap: () => _exportData(context),
           ),
           const Divider(),
           const ListTile(
@@ -44,6 +41,19 @@ class SettingsScreen extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  void _exportData(BuildContext context) async {
+    try {
+      final exporter = CsvExporter(DatabaseHelper.instance);
+      await exporter.exportAndShare();
+    } catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Export failed: $e')),
+        );
+      }
+    }
   }
 }
 
